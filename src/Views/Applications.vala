@@ -1,11 +1,11 @@
 /*
  * SPDX-License-Identifier: GPL-2.0-or-later
- * SPDX-FileCopyrightText: 2026 Oculus Desktop
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop
  */
 
 /** Where apps are shown: the panel's menu, or the Home Screen on the desktop. */
 public class PantheonShell.Applications : Switchboard.SettingsPage {
-    public const string SCHEMA = "io.elementary.desktop.wingpanel.applications-menu";
+    public const string SCHEMA = "org.orbylis.desktop.wingpanel.applications-menu";
 
     /** Whether the installed applications menu has a Home Screen. */
     public static bool is_supported () {

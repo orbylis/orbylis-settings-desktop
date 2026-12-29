@@ -167,7 +167,7 @@ public class PantheonShell.Appearance : Switchboard.SettingsPage {
         grid.attach (schedule_label, 0, 4, 2);
         grid.attach (schedule_box, 0, 5, 2);
 
-        var settings = new GLib.Settings ("io.elementary.settings-daemon.prefers-color-scheme");
+        var settings = new GLib.Settings ("org.orbylis.settings-daemon.prefers-color-scheme");
 
         from_time.time = double_date_time (settings.get_double ("prefer-dark-schedule-from"));
         from_time.time_changed.connect (() => {
@@ -180,7 +180,7 @@ public class PantheonShell.Appearance : Switchboard.SettingsPage {
 
         schedule_manual_radio.bind_property ("active", schedule_manual_box, "sensitive", BindingFlags.SYNC_CREATE);
 
-        var interface_settings_daemon = new GLib.Settings ("io.elementary.settings-daemon.interface");
+        var interface_settings_daemon = new GLib.Settings ("org.orbylis.settings-daemon.interface");
         // Absent with an older settings daemon, which then has nothing to choose
         var has_themes = interface_settings_daemon.settings_schema.has_key ("theme");
         if (has_themes) {
@@ -285,13 +285,13 @@ public class PantheonShell.Appearance : Switchboard.SettingsPage {
         var interface_settings = new GLib.Settings ("org.gnome.desktop.interface");
         interface_settings.bind ("overlay-scrolling", scrollbar_switch, "active", INVERT_BOOLEAN);
 
-        var a11y_settings = new GLib.Settings ("io.elementary.settings-daemon.a11y");
+        var a11y_settings = new GLib.Settings ("org.orbylis.settings-daemon.a11y");
         a11y_settings.bind_with_mapping (
             "reduced-motion", animations_switch, "active", DEFAULT,
             reduced_motion_get_mapping, reduced_motion_set_mapping, null, null
         );
 
-        var background_settings = new GLib.Settings ("io.elementary.desktop.background");
+        var background_settings = new GLib.Settings ("org.orbylis.desktop.background");
         background_settings.bind ("dim-wallpaper-in-dark-style", dim_switch, "active", DEFAULT);
 
         var accent_color_action = interface_settings_daemon.create_action ("accent-color");
@@ -318,7 +318,7 @@ public class PantheonShell.Appearance : Switchboard.SettingsPage {
         return kind == "enum" && theme in values.get_strv ();
     }
 
-    // Oculus Desktop: the desktop theme. Downstream only.
+    // Orbylis Desktop: the desktop theme. Downstream only.
     private Gtk.ToggleButton create_theme_button (string theme, string name) {
         return new Gtk.ToggleButton.with_label (name) {
             action_name = "desktop-appearance.theme",
@@ -327,7 +327,7 @@ public class PantheonShell.Appearance : Switchboard.SettingsPage {
         };
     }
 
-    // Oculus Desktop: window control presets. Downstream only; keep out of upstream patches.
+    // Orbylis Desktop: window control presets. Downstream only; keep out of upstream patches.
     // Removal condition: drop if upstream switchboard-plug-pantheon-shell offers a button layout setting.
     private const string[] LAYOUT_VALUES = { "close:maximize", "close,minimize,maximize:", ":minimize,maximize,close" };
 
@@ -451,7 +451,7 @@ public class PantheonShell.Appearance : Switchboard.SettingsPage {
         static construct {
             set_layout_manager_type (typeof (Gtk.BinLayout));
 
-            pantheon_settings = new Settings ("io.elementary.desktop.background");
+            pantheon_settings = new Settings ("org.orbylis.desktop.background");
             gnome_settings = new Settings ("org.gnome.desktop.background");
         }
 
@@ -517,7 +517,7 @@ public class PantheonShell.Appearance : Switchboard.SettingsPage {
 
             add_css_class (style_class);
 
-            interface_settings = new Settings ("io.elementary.settings-daemon.interface");
+            interface_settings = new Settings ("org.orbylis.settings-daemon.interface");
             if (interface_settings.settings_schema.has_key ("theme")) {
                 interface_settings.changed["theme"].connect (update_theme);
                 update_theme ();

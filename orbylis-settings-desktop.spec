@@ -1,10 +1,10 @@
 
-Name:           oculus-settings-desktop
+Name:           orbylis-settings-desktop
 Version:        27.0
 Release:        %autorelease -b 13
 Summary:        Desktop settings page
 License:        GPL-2.0-or-later AND GPL-3.0-or-later
-URL:            https://github.com/oculus-desktop/oculus-settings-desktop
+URL:            https://github.com/orbylis/orbylis-settings-desktop
 # This spec lives in the source repository; the archive is "git archive" of the released commit
 Source0:        %{name}-%{version}.tar.gz
 
@@ -33,7 +33,7 @@ The page of System Settings for appearance, wallpaper, the dock and
 multitasking.
 
 It originated at elementary OS (https://github.com/elementary/settings-desktop)
-and is now maintained by Oculus Desktop.
+and is now maintained by Orbylis Desktop.
 
 %prep
 %autosetup
@@ -44,7 +44,7 @@ and is now maintained by Oculus Desktop.
 
 %install
 %meson_install
-%find_lang com.oculusdesktop.settings.desktop
+%find_lang org.orbylis.settings.desktop
 
 %check
 # as the repositories' CI runs them: a virtual X display, no accessibility bus, software rendering
@@ -54,10 +54,10 @@ export XDG_RUNTIME_DIR="$(mktemp -d)"
 xvfb-run -a -s '-screen 0 1280x800x24' dbus-run-session -- meson test -C %{_vpath_builddir} --print-errorlogs --timeout-multiplier 3 \
     $(meson test -C %{_vpath_builddir} --list | grep -vE ':wallpaper$')
 
-%files -f com.oculusdesktop.settings.desktop.lang
+%files -f org.orbylis.settings.desktop.lang
 %license COPYING
 %{_libdir}/switchboard-3/
-%{_metainfodir}/com.oculusdesktop.settings.desktop.metainfo.xml
+%{_metainfodir}/org.orbylis.settings.desktop.metainfo.xml
 
 %changelog
 %autochangelog

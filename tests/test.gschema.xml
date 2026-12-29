@@ -21,23 +21,23 @@
   <schema id="org.gnome.desktop.wm.preferences" path="/org/gnome/desktop/wm/preferences/">
     <key name="button-layout" type="s"><default>'close:maximize'</default></key>
   </schema>
-  <schema id="io.elementary.desktop.background" path="/io/elementary/desktop/background/">
+  <schema id="org.orbylis.desktop.background" path="/org/orbylis/desktop/background/">
     <key name="dim-wallpaper-in-dark-style" type="b"><default>false</default></key>
   </schema>
-  <schema id="io.elementary.settings-daemon.prefers-color-scheme" path="/io/elementary/settings-daemon/prefers-color-scheme/">
+  <schema id="org.orbylis.settings-daemon.prefers-color-scheme" path="/org/orbylis/settings-daemon/prefers-color-scheme/">
     <key name="color-scheme" type="s"><default>'no-preference'</default></key>
     <key name="prefer-dark-schedule" type="s"><default>'disabled'</default></key>
     <key name="prefer-dark-schedule-from" type="d"><default>20.0</default></key>
     <key name="prefer-dark-schedule-to" type="d"><default>6.0</default></key>
   </schema>
-  <schema id="io.elementary.settings-daemon.interface" path="/io/elementary/settings-daemon/interface/">
+  <schema id="org.orbylis.settings-daemon.interface" path="/org/orbylis/settings-daemon/interface/">
     <key name="accent-color" type="s"><default>'automatic'</default></key>
     <key name="theme" enum="DesktopTheme"><default>'watson'</default></key>
   </schema>
-  <schema id="io.elementary.settings-daemon.a11y" path="/io/elementary/settings-daemon/a11y/">
+  <schema id="org.orbylis.settings-daemon.a11y" path="/org/orbylis/settings-daemon/a11y/">
     <key name="reduced-motion" type="s"><default>'no-preference'</default></key>
   </schema>
-  <schema id="io.elementary.desktop.wm.behavior" path="/io/elementary/desktop/wm/behavior/">
+  <schema id="org.orbylis.desktop.wm.behavior" path="/org/orbylis/desktop/wm/behavior/">
     <key name="dock-monitor" type="s"><default>''</default></key>
     <key name="enable-hotcorners-in-fullscreen" type="b"><default>false</default></key>
     <key name="move-fullscreened-workspace" type="b"><default>false</default></key>
@@ -51,22 +51,22 @@
     <key name="hotcorner-bottomright" type="s"><default>'none'</default></key>
     <key name="hotcorner-custom-command" type="s"><default>''</default></key>
   </schema>
-  <schema id="io.elementary.dock" path="/io/elementary/dock/">
+  <schema id="org.orbylis.dock" path="/org/orbylis/dock/">
     <key name="icon-size" type="i"><default>48</default></key>
     <key name="autohide-mode" type="s"><default>'never'</default></key>
   </schema>
-  <schema id="io.elementary.desktop.wingpanel" path="/io/elementary/desktop/wingpanel/">
+  <schema id="org.orbylis.desktop.wingpanel" path="/org/orbylis/desktop/wingpanel/">
     <key name="use-transparency" type="b"><default>true</default></key>
     <key name="scroll-to-switch-workspaces" type="b"><default>false</default></key>
   </schema>
-  <schema id="io.elementary.desktop.quick-settings" path="/io/elementary/desktop/quick-settings/">
+  <schema id="org.orbylis.desktop.quick-settings" path="/org/orbylis/desktop/quick-settings/">
     <key name="show-a11y" type="b"><default>false</default></key>
   </schema>
-  <schema id="io.elementary.wingpanel.keyboard" path="/io/elementary/wingpanel/keyboard/">
+  <schema id="org.orbylis.wingpanel.keyboard" path="/org/orbylis/wingpanel/keyboard/">
     <key name="capslock" type="b"><default>false</default></key>
     <key name="numlock" type="b"><default>false</default></key>
   </schema>
-  <schema id="io.elementary.desktop.wingpanel.applications-menu" path="/io/elementary/desktop/wingpanel/applications-menu/">
+  <schema id="org.orbylis.desktop.wingpanel.applications-menu" path="/org/orbylis/desktop/wingpanel/applications-menu/">
     <key name="launcher-style" type="s"><default>'menu'</default></key>
     <key name="home-icon-size" type="i"><default>96</default></key>
     <key name="home-monitors" type="s"><default>'primary'</default></key>
@@ -76,7 +76,7 @@
     <key name="home-keep-panel-button" type="b"><default>false</default></key>
     <key name="home-sort" type="s"><default>'name'</default></key>
   </schema>
-  <schema id="io.elementary.settings" path="/io/elementary/settings/">
+  <schema id="org.orbylis.settings" path="/org/orbylis/settings/">
     <key name="sidebar-position" type="i"><default>200</default></key>
   </schema>
 </schemalist>

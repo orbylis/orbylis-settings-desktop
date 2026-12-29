@@ -43,7 +43,7 @@ public class PantheonShell.Plug : Switchboard.Plug {
         settings.set ("desktop/text", "text");
 
         var provider = new Gtk.CssProvider ();
-        provider.load_from_resource ("/com/oculusdesktop/settings/desktop/plug.css");
+        provider.load_from_resource ("/org/orbylis/settings/desktop/plug.css");
         Gtk.StyleContext.add_provider_for_display (Gdk.Display.get_default (), provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
 
         // DEPRECATED
@@ -51,7 +51,7 @@ public class PantheonShell.Plug : Switchboard.Plug {
         settings.set ("desktop/hot-corners", "multitasking");
 
         Object (category: Category.PERSONAL,
-                code_name: "com.oculusdesktop.settings.desktop",
+                code_name: "org.orbylis.settings.desktop",
                 display_name: _("Desktop"),
                 description: _("Configure the dock, hot corners, and change wallpaper"),
                 icon: "preferences-desktop",
@@ -92,9 +92,9 @@ public class PantheonShell.Plug : Switchboard.Plug {
                 resize_start_child = false
             };
 
-            var sss = SettingsSchemaSource.get_default ().lookup ("io.elementary.settings", true);
+            var sss = SettingsSchemaSource.get_default ().lookup ("org.orbylis.settings", true);
             if (sss != null && sss.has_key ("sidebar-position")) {
-                var settings = new Settings ("io.elementary.settings");
+                var settings = new Settings ("org.orbylis.settings");
                 settings.bind ("sidebar-position", paned, "position", DEFAULT);
             }
         }

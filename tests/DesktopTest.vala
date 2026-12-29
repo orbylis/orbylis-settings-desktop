@@ -139,8 +139,8 @@ void test_search () {
 
 void test_appearance () {
     var view = page ("appearance");
-    var scheme = new Settings ("io.elementary.settings-daemon.prefers-color-scheme");
-    var interface_settings = new Settings ("io.elementary.settings-daemon.interface");
+    var scheme = new Settings ("org.orbylis.settings-daemon.prefers-color-scheme");
+    var interface_settings = new Settings ("org.orbylis.settings-daemon.interface");
 
     Gtk.ToggleButton? glass = null;
     foreach (var widget in find_all (view, typeof (Gtk.ToggleButton))) {
@@ -196,9 +196,9 @@ void test_appearance () {
 
     var switches = find_all (view, typeof (Granite.SwitchModelButton));
     ((Granite.SwitchModelButton) switches[0]).active = true;
-    assert_true (new Settings ("io.elementary.desktop.background").get_boolean ("dim-wallpaper-in-dark-style"));
+    assert_true (new Settings ("org.orbylis.desktop.background").get_boolean ("dim-wallpaper-in-dark-style"));
     ((Granite.SwitchModelButton) switches[1]).active = true;
-    assert_cmpstr (new Settings ("io.elementary.settings-daemon.a11y").get_string ("reduced-motion"),
+    assert_cmpstr (new Settings ("org.orbylis.settings-daemon.a11y").get_string ("reduced-motion"),
                    CompareOperator.EQ, "reduce");
     ((Granite.SwitchModelButton) switches[2]).active = true;
     assert_false (new Settings ("org.gnome.desktop.interface").get_boolean ("overlay-scrolling"));
@@ -213,7 +213,7 @@ void test_appearance () {
 
 void test_dock () {
     var view = page ("dock");
-    var dock = new Settings ("io.elementary.dock");
+    var dock = new Settings ("org.orbylis.dock");
     check_labelled (view, "Large").active = true;
     assert_cmpint (dock.get_int ("icon-size"), CompareOperator.EQ, 64);
     check_labelled (view, "Small").active = true;
@@ -238,11 +238,11 @@ void test_dock () {
     }
 
     check_labelled (view, "Accessibility").active = true;
-    assert_true (new Settings ("io.elementary.desktop.quick-settings").get_boolean ("show-a11y"));
+    assert_true (new Settings ("org.orbylis.desktop.quick-settings").get_boolean ("show-a11y"));
     check_labelled (view, "Num Lock").active = true;
-    assert_true (new Settings ("io.elementary.wingpanel.keyboard").get_boolean ("numlock"));
+    assert_true (new Settings ("org.orbylis.wingpanel.keyboard").get_boolean ("numlock"));
     var switches = find_all (view, typeof (Gtk.Switch));
-    var panel_settings = new Settings ("io.elementary.desktop.wingpanel");
+    var panel_settings = new Settings ("org.orbylis.desktop.wingpanel");
     ((Gtk.Switch) switches[0]).active = false;
     assert_false (panel_settings.get_boolean ("use-transparency"));
     ((Gtk.Switch) switches[1]).active = true;
@@ -286,7 +286,7 @@ void test_applications () {
 
 void test_multitasking () {
     var view = page ("multitasking");
-    var behavior = new Settings ("io.elementary.desktop.wm.behavior");
+    var behavior = new Settings ("org.orbylis.desktop.wm.behavior");
     check_labelled (view, "When maximizing").active = true;
     assert_true (behavior.get_boolean ("move-maximized-workspace"));
     ((Gtk.SpinButton) find_all (view, typeof (Gtk.SpinButton))[0]).value = 12;
@@ -473,7 +473,7 @@ int main (string[] args) {
     start_fake_thumbnailer ();
 
     // The pages size their previews from the application's window
-    var app = new Gtk.Application ("com.oculusdesktop.settings.desktop.Test", ApplicationFlags.NON_UNIQUE);
+    var app = new Gtk.Application ("org.orbylis.settings.desktop.Test", ApplicationFlags.NON_UNIQUE);
     try {
         app.register ();
     } catch (Error e) {

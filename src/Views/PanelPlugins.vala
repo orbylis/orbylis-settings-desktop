@@ -1,11 +1,11 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * SPDX-FileCopyrightText: 2026 Oculus Desktop
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop
  */
 
 /*
  * Panel plugins: which show, in what order, and each one's settings. Software adds and removes them; the "omarchy"
- * command of oculus-panel-omarchy does the work for both.
+ * command of orbylis-panel-omarchy does the work for both.
  */
 public class PantheonShell.PanelPlugins : Switchboard.SettingsPage {
     private Gtk.ListBox list;
@@ -32,7 +32,7 @@ public class PantheonShell.PanelPlugins : Switchboard.SettingsPage {
         var software = new Gtk.Button.with_label (_("Open Software")) { halign = START };
         software.clicked.connect (() => {
             try {
-                AppInfo.create_from_commandline ("com.oculusdesktop.software", null, NONE).launch (null, null);
+                AppInfo.create_from_commandline ("org.orbylis.software", null, NONE).launch (null, null);
             } catch (Error e) {
                 warning ("Could not open Software: %s", e.message);
             }

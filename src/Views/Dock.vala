@@ -4,7 +4,7 @@
  */
 
 public class PantheonShell.Dock : Switchboard.SettingsPage {
-    private const string PANEL_SCHEMA = "io.elementary.desktop.wingpanel";
+    private const string PANEL_SCHEMA = "org.orbylis.desktop.wingpanel";
     private const string TRANSLUCENCY_KEY = "use-transparency";
     private const string SCROLL_TO_SWITCH_WORKSPACES_KEY = "scroll-to-switch-workspaces";
 
@@ -100,7 +100,7 @@ public class PantheonShell.Dock : Switchboard.SettingsPage {
 
         // Only offered when this Gala can place the dock, and only shown while there is a choice to make
         MonitorPicker? monitor_picker = null;
-        var wm_schema = SettingsSchemaSource.get_default ().lookup ("io.elementary.desktop.wm.behavior", true);
+        var wm_schema = SettingsSchemaSource.get_default ().lookup ("org.orbylis.desktop.wm.behavior", true);
         if (wm_schema != null && wm_schema.has_key ("dock-monitor")) {
             monitor_picker = new MonitorPicker ();
         }
@@ -140,17 +140,17 @@ public class PantheonShell.Dock : Switchboard.SettingsPage {
         var indicators_box = new Gtk.Box (VERTICAL, 6);
         indicators_box.append (indicators_header);
 
-        var quicksettings_schema = SettingsSchemaSource.get_default ().lookup ("io.elementary.desktop.quick-settings", true);
+        var quicksettings_schema = SettingsSchemaSource.get_default ().lookup ("org.orbylis.desktop.quick-settings", true);
         if (quicksettings_schema != null && quicksettings_schema.has_key ("show-a11y")) {
             var a11y_check = new Gtk.CheckButton.with_label (_("Accessibility"));
 
             indicators_box.append (a11y_check);
 
-            var a11y_settings = new Settings ("io.elementary.desktop.quick-settings");
+            var a11y_settings = new Settings ("org.orbylis.desktop.quick-settings");
             a11y_settings.bind ("show-a11y", a11y_check, "active", DEFAULT);
         }
 
-        var keyboard_schema = SettingsSchemaSource.get_default ().lookup ("io.elementary.wingpanel.keyboard", true);
+        var keyboard_schema = SettingsSchemaSource.get_default ().lookup ("org.orbylis.wingpanel.keyboard", true);
         if (keyboard_schema != null && keyboard_schema.has_key ("capslock")) {
             var caps_check = new Gtk.CheckButton.with_label (_("Caps Lock ⇪"));
             var num_check = new Gtk.CheckButton.with_label (_("Num Lock"));
@@ -158,7 +158,7 @@ public class PantheonShell.Dock : Switchboard.SettingsPage {
             indicators_box.append (caps_check);
             indicators_box.append (num_check);
 
-            var keyboard_settings = new Settings ("io.elementary.wingpanel.keyboard");
+            var keyboard_settings = new Settings ("org.orbylis.wingpanel.keyboard");
             keyboard_settings.bind ("capslock", caps_check, "active", DEFAULT);
             keyboard_settings.bind ("numlock", num_check, "active", DEFAULT);
         }
@@ -180,9 +180,9 @@ public class PantheonShell.Dock : Switchboard.SettingsPage {
 
         child = box;
 
-        var dock_schema = SettingsSchemaSource.get_default ().lookup ("io.elementary.dock", true);
+        var dock_schema = SettingsSchemaSource.get_default ().lookup ("org.orbylis.dock", true);
         if (dock_schema != null) {
-            var dock_settings = new Settings ("io.elementary.dock");
+            var dock_settings = new Settings ("org.orbylis.dock");
 
             if (dock_schema.has_key ("icon-size")) {
                 dock_settings.bind_with_mapping (
@@ -348,7 +348,7 @@ public class PantheonShell.Dock : Switchboard.SettingsPage {
      * "Primary Display", is stored as an empty name so it keeps following whichever display is primary.
      */
     private class MonitorPicker : Gtk.Box {
-        private Settings settings = new Settings ("io.elementary.desktop.wm.behavior");
+        private Settings settings = new Settings ("org.orbylis.desktop.wm.behavior");
         private Gtk.DropDown dropdown;
         private Gtk.StringList choices = new Gtk.StringList (null);
         private string[] connectors = {};
